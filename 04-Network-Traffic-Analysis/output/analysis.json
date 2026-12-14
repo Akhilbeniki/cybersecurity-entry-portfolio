@@ -1,0 +1,28 @@
+{
+  "evidence_label": "SYNTHETIC_FLOW_METADATA",
+  "records_analysed": 19,
+  "scan_like_patterns": [
+    {
+      "type": "multiple_destination_ports",
+      "source_ip": "192.0.2.10",
+      "destination_ip": "192.0.2.20",
+      "distinct_destination_ports": [22, 23, 25, 53, 80, 110, 135, 139, 443, 445, 3389, 5900],
+      "event_count": 12,
+      "window_seconds": 60,
+      "assessment": "Scan-like fan-out; validate SYN/response flags and authorised scanner inventory."
+    }
+  ],
+  "repeated_dns_patterns": [
+    {
+      "type": "repeated_dns_query",
+      "source_ip": "192.0.2.30",
+      "domain": "api-check.example",
+      "query_count": 5,
+      "intervals_seconds": [60.0, 60.0, 60.0, 60.0],
+      "average_interval_seconds": 60.0,
+      "interval_spread_seconds": 0.0,
+      "assessment": "Repeated DNS pattern; not sufficient by itself to label beaconing or command-and-control."
+    }
+  ],
+  "limitations": ["No packet payload or TCP flags are present.", "The data is synthetic.", "Pattern detections require context and analyst validation."]
+}
