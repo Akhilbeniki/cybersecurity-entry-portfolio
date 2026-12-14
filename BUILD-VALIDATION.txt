@@ -1,0 +1,45 @@
+$ /mnt/data/cybersecurity-entry-portfolio/02-Brute-Force-Investigation/scripts/detect_bruteforce.py --input /mnt/data/cybersecurity-entry-portfolio/02-Brute-Force-Investigation/data/auth_events.jsonl --output /mnt/data/cybersecurity-entry-portfolio/02-Brute-Force-Investigation/output
+Loaded 10 events; 8 failures; 1 correlated detection(s).
+Output: /mnt/data/cybersecurity-entry-portfolio/02-Brute-Force-Investigation/output
+ALERT 198.51.100.23 account=administrator failures=6 subsequent_success=True
+
+
+$ /mnt/data/cybersecurity-entry-portfolio/03-Phishing-Investigation/scripts/analyze_email.py --input /mnt/data/cybersecurity-entry-portfolio/03-Phishing-Investigation/data/sample_phishing.eml --output /mnt/data/cybersecurity-entry-portfolio/03-Phishing-Investigation/output/analysis.json
+{
+  "evidence_label": "SYNTHETIC_OR_USER_SUPPLIED_EMAIL_REQUIRES_VALIDATION",
+  "subject": "Action required: review your payslip",
+  "from": "Payroll Support <payroll-alert@payroll-notice.example>",
+  "reply_to": "not present",
+  "return_path": "<bounce@mailer.payroll-notice.example>",
+  "date": "Thu, 10 Dec 2026 10:15:00 +0530",
+  "message_id": "<lab-phish-001@payroll-notice.example>",
+  "received": ["from mailer.payroll-notice.example (mailer.payroll-notice.example [198.51.100.23]) by mx.company.example;"],
+  "authentication_results": "mx.company.example; spf=fail smtp.mailfrom=mailer.payroll-notice.example; dkim=none; dmarc=fail header.from=payroll-notice.example",
+  "authentication_signal_flags": {"spf_fail_or_softfail": true, "dkim_fail_or_none": true, "dmarc_fail": true},
+  "urls_defanged": ["hxxps://payroll-portal[.]example/verify?case=LAB-PHISH-001"],
+  "url_domains": ["payroll-portal.example"],
+  "ip_addresses_seen": ["198.51.100.23"],
+  "limitations": ["Authentication results are supplied by the receiving system and have not been independently verified.", "URL extraction is syntactic only; no reputation or redirect checks were performed.", "A failed authentication result is a signal, not proof of phishing; a passing result is not proof of safety."]
+}
+
+
+$ /mnt/data/cybersecurity-entry-portfolio/04-Network-Traffic-Analysis/scripts/analyze_flows.py --input /mnt/data/cybersecurity-entry-portfolio/04-Network-Traffic-Analysis/data/network_flows.csv --output /mnt/data/cybersecurity-entry-portfolio/04-Network-Traffic-Analysis/output
+{
+  "evidence_label": "SYNTHETIC_FLOW_METADATA",
+  "records_analysed": 19,
+  "scan_like_patterns": [{"type":"multiple_destination_ports","source_ip":"192.0.2.10","destination_ip":"192.0.2.20","distinct_destination_ports":[22,23,25,53,80,110,135,139,443,445,3389,5900],"event_count":12,"window_seconds":60,"assessment":"Scan-like fan-out; validate SYN/response flags and authorised scanner inventory."}],
+  "repeated_dns_patterns": [{"type":"repeated_dns_query","source_ip":"192.0.2.30","domain":"api-check.example","query_count":5,"intervals_seconds":[60.0,60.0,60.0,60.0],"average_interval_seconds":60.0,"interval_spread_seconds":0.0,"assessment":"Repeated DNS pattern; not sufficient by itself to label beaconing or command-and-control."}],
+  "limitations": ["No packet payload or TCP flags are present.","The data is synthetic.","Pattern detections require context and analyst validation."]
+}
+
+
+$ /mnt/data/cybersecurity-entry-portfolio/05-Vulnerability-Management/scripts/prioritize_vulns.py --input /mnt/data/cybersecurity-entry-portfolio/05-Vulnerability-Management/data/mock_findings.csv --output /mnt/data/cybersecurity-entry-portfolio/05-Vulnerability-Management/output/prioritized_findings.csv
+Critical 10.0 WEB-01   Example Web Server finding A
+Critical  9.8 DEV-02   Example Library finding D
+Critical  9.1 DB-01    Example Database finding B
+Medium    6.4 WS-07    Example Endpoint finding C
+Medium    5.0 PRINT-01 Example Firmware finding E
+Wrote 5 findings to /mnt/data/cybersecurity-entry-portfolio/05-Vulnerability-Management/output/prioritized_findings.csv
+
+
+All four offline sample analyzers executed successfully. This validates only local sample processing, not a live SOC deployment or external tool configuration.
