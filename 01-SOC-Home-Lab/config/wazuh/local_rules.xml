@@ -1,0 +1,11 @@
+<group name="local,windows,authentication,">
+  <!-- Starter single-event rule. Validate the field name against your Wazuh-decoded event. -->
+  <rule id="100100" level="5">
+    <field name="win.system.eventID">^4625$</field>
+    <description>LAB: Windows failed logon event (Event ID 4625)</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failed,</group>
+  </rule>
+</group>
