@@ -1,0 +1,6 @@
+risk_id,asset_id,threat_event,vulnerability_or_cause,likelihood_1_5,impact_1_5,inherent_score,existing_control,treatment,owner_role,target_date,residual_likelihood_1_5,residual_impact_1_5,residual_score,status
+R-001,A-001,Unauthorised access to support CRM,MFA coverage gap or excessive privilege,4,5,20,Role-based access review; MFA partially deployed,Mitigate,IT Applications Owner,2027-01-31,2,5,10,Open
+R-002,A-002,Exposure of employee records,Broad access and insufficient periodic review,3,5,15,Access approval process,Mitigate,HR Systems Owner,2027-02-15,2,4,8,In progress
+R-003,A-003,Malware infection on corporate endpoint,Delayed patching or unsafe execution,3,4,12,Endpoint protection; patch policy,Mitigate,Endpoint Engineering,2027-01-20,2,3,6,Open
+R-004,A-004,Website service disruption,Weak resilience or configuration error,2,3,6,Provider availability controls,Accept with monitoring,Digital Operations,2027-03-01,2,2,4,Proposed
+R-005,A-005,Backup compromise or loss,Insufficient isolation or restore testing,3,5,15,Access restrictions; scheduled backups,Mitigate,Infrastructure Owner,2027-02-10,2,5,10,Open
