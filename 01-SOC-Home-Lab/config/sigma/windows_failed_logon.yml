@@ -1,0 +1,23 @@
+title: Windows Failed Logon Event
+id: 3a2bb7a8-f7c9-4b23-9b8c-8dd1b73a1120
+status: experimental
+description: Detects a Windows Security failed logon event. Correlate repeated events and contextual evidence before classifying as brute force.
+references:
+    - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4625
+author: Portfolio Lab
+date: 2026-12-15
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4625
+    condition: selection
+falsepositives:
+    - Mistyped passwords
+    - Stale credentials used by a service or scheduled task
+    - Expected authentication failures during administration
+level: low
+tags:
+    - attack.credential_access
+    - attack.t1110
