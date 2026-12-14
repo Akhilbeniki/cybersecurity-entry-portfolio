@@ -1,0 +1,6 @@
+control_theme,mock_control_statement,evidence_expected,evidence_owner,review_frequency,sample_status,gap_or_follow_up
+Access control,Access is approved by an asset owner and reviewed periodically.,"Access request, approval, user listing, access review sign-off",IT Applications Owner,Quarterly,Partially evidenced,Define review population and retain completion evidence
+MFA,MFA is required for privileged and remote access.,"Identity configuration export, exception register, test record",Identity Administrator,Quarterly,Gap identified,Confirm enforcement and document exceptions
+Asset management,Information assets have an owner and classification.,Approved asset register and review log,GRC Lead,Annual and on change,Partially evidenced,Add data flow and supplier dependencies
+Vulnerability management,Assets are scanned and findings tracked to closure.,"Scan schedule, raw scan, risk register, remediation and retest",Security Operations,Monthly,Partially evidenced,Define remediation SLAs and exception approval
+Backup and recovery,Backups are protected and restoration is tested.,"Backup logs, access control, restore test report",Infrastructure Owner,Quarterly,Gap identified,Run a restore test and record outcome
