@@ -1,0 +1,16 @@
+{
+  "evidence_label": "SYNTHETIC_OR_USER_SUPPLIED_EMAIL_REQUIRES_VALIDATION",
+  "subject": "Action required: review your payslip",
+  "from": "Payroll Support <payroll-alert@payroll-notice.example>",
+  "reply_to": "not present",
+  "return_path": "<bounce@mailer.payroll-notice.example>",
+  "date": "Thu, 10 Dec 2026 10:15:00 +0530",
+  "message_id": "<lab-phish-001@payroll-notice.example>",
+  "received": ["from mailer.payroll-notice.example (mailer.payroll-notice.example [198.51.100.23]) by mx.company.example;"],
+  "authentication_results": "mx.company.example; spf=fail smtp.mailfrom=mailer.payroll-notice.example; dkim=none; dmarc=fail header.from=payroll-notice.example",
+  "authentication_signal_flags": {"spf_fail_or_softfail": true, "dkim_fail_or_none": true, "dmarc_fail": true},
+  "urls_defanged": ["hxxps://payroll-portal[.]example/verify?case=LAB-PHISH-001"],
+  "url_domains": ["payroll-portal.example"],
+  "ip_addresses_seen": ["198.51.100.23"],
+  "limitations": ["Authentication results are supplied by the receiving system and have not been independently verified.", "URL extraction is syntactic only; no reputation or redirect checks were performed.", "A failed authentication result is a signal, not proof of phishing; a passing result is not proof of safety."]
+}
