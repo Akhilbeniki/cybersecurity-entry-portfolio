@@ -1,0 +1,22 @@
+# Security Incident Ticket
+
+- Case ID:
+- Date/time detected (include timezone):
+- Reporter / detection source:
+- Affected asset(s):
+- Account(s):
+- Alert name / rule ID:
+- Severity and rationale:
+- Executive summary:
+- Evidence references (immutable filenames / hashes where appropriate):
+- Timeline:
+- Indicators observed:
+- Triage steps performed:
+- False-positive hypotheses checked:
+- Impact assessment:
+- Confidence and unknowns:
+- Containment / eradication / recovery actions (include approvals):
+- Escalation owner:
+- Current status:
+- Closure rationale:
+- Lessons learned / detection improvement:
