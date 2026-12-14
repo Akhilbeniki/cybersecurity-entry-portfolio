@@ -1,0 +1,29 @@
+title: PowerShell Encoded Command Execution
+id: 2f80a201-d711-4e93-9c6c-f6cf79aa8a5b
+status: experimental
+description: Detects a PowerShell process command line containing common encoded-command switches. Review the parent process, user, script block and administrative context; this signal alone is not proof of malicious activity.
+references:
+    - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_powershell_exe
+    - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+author: Portfolio Lab
+date: 2026-12-15
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_image:
+        Image|endswith:
+            - '\\powershell.exe'
+            - '\\pwsh.exe'
+    selection_command:
+        CommandLine|contains:
+            - ' -enc '
+            - ' -encodedcommand '
+    condition: selection_image and selection_command
+falsepositives:
+    - Approved administration scripts
+    - Software deployment and management tooling
+level: medium
+tags:
+    - attack.execution
+    - attack.t1059.001
