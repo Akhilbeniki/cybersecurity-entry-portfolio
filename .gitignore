@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.env
+*.pcap
+*.pcapng
+secrets/
+private-evidence/
