@@ -1,0 +1,6 @@
+asset_id,asset_name,owner_role,information_classification,business_criticality,location,notes
+A-001,Customer Support CRM,IT Applications Owner,Confidential,High,Cloud SaaS,Synthetic organisation asset
+A-002,Employee HR Repository,HR Systems Owner,Restricted,High,Cloud SaaS,Contains employee records in the mock scenario
+A-003,Corporate Laptops,Endpoint Engineering,Internal,Medium,Managed endpoints,Synthetic fleet record
+A-004,Public Marketing Website,Digital Operations,Public,Medium,Cloud hosting,Public-facing service
+A-005,Backup Repository,Infrastructure Owner,Confidential,High,Private cloud,Recovery-critical asset
