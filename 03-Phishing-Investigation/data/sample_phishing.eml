@@ -1,0 +1,19 @@
+From: "Payroll Support" <payroll-alert@payroll-notice.example>
+To: employee@company.example
+Subject: Action required: review your payslip
+Date: Thu, 10 Dec 2026 10:15:00 +0530
+Message-ID: <lab-phish-001@payroll-notice.example>
+Return-Path: <bounce@mailer.payroll-notice.example>
+Received: from mailer.payroll-notice.example (mailer.payroll-notice.example [198.51.100.23]) by mx.company.example;
+Authentication-Results: mx.company.example; spf=fail smtp.mailfrom=mailer.payroll-notice.example; dkim=none; dmarc=fail header.from=payroll-notice.example
+MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
+
+Hello,
+
+Your monthly payslip is ready. Review it immediately at:
+https://payroll-portal.example/verify?case=LAB-PHISH-001
+
+If the page does not load, reply with your employee ID and password.
+
+This is a synthetic training message. The domains are reserved example domains and are not live indicators.
